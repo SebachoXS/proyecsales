@@ -34,12 +34,17 @@ export default async function EmpresasPage() {
           <tbody>
             {empresas.map((e) => (
               <tr key={e.id}>
-                <td>{e.nombre}</td>
+                <td>
+                  <Link href={`/empresas/${e.id}/escenarios`}>{e.nombre}</Link>
+                </td>
                 <td>{e.unidadMedida}</td>
                 <td>{e.moneda}</td>
                 <td className="num">{e._count.escenarios}</td>
-                <td className="acciones">
-                  <Link href={`/empresas/${e.id}/editar`}>Editar</Link>
+                <td>
+                  <div className="acciones">
+                    <Link href={`/empresas/${e.id}/escenarios`}>Escenarios</Link>
+                    <Link href={`/empresas/${e.id}/editar`}>Editar</Link>
+                  </div>
                 </td>
               </tr>
             ))}
