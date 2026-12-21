@@ -3,7 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const PESTANAS = [{ ruta: "", texto: "Datos del escenario" }];
+const PESTANAS = [
+  { ruta: "", texto: "Datos del escenario" },
+  { ruta: "/historicos", texto: "Ventas históricas" },
+];
 
 export function Pestanas({ escenarioId }: { escenarioId: number }) {
   const ruta = usePathname();
