@@ -7,6 +7,7 @@ const PESTANAS = [
   { ruta: "", texto: "Datos del escenario" },
   { ruta: "/historicos", texto: "Ventas históricas" },
   { ruta: "/lineas", texto: "Líneas de producto" },
+  { ruta: "/resultados", texto: "Calcular y ver resultados" },
 ];
 
 export function Pestanas({ escenarioId }: { escenarioId: number }) {
