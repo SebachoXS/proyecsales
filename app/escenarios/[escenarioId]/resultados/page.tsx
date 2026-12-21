@@ -24,6 +24,7 @@ export default async function ResultadosPage({ params }: { params: Promise<{ esc
     periodos: escenario.ventas.map((v) => ({ x: v.x, unidades: v.unidades })),
     participaciones: escenario.lineas.map((l) => l.participacion.toString()),
     unidadMedida: unidad,
+    horizonte: escenario.horizonte,
   });
 
   if (!resultado.ok) {
@@ -52,10 +53,65 @@ export default async function ResultadosPage({ params }: { params: Promise<{ esc
     );
   }
 
-  const { sumatorias: s, coeficientes: c } = resultado;
+  const { sumatorias: s, coeficientes: c, proyeccion } = resultado;
 
   return (
     <>
+      <div className="tarjeta">
+        <h2 style={{ marginTop: 0 }}>
+          Proyección de unidades – próximos {escenario.horizonte} períodos ({unidad})
+        </h2>
+        {proyeccion.advertencias.length > 0 ? (
+          <div className="mensaje mensaje-aviso" role="alert">
+            <strong>Advertencias</strong>
+            <ul>
+              {proyeccion.advertencias.map((a) => (
+                <li key={a}>{a}</li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+        <table>
+          <thead>
+            <tr>
+              <th>Período</th>
+              <th className="num">X</th>
+              <th className="num">a + b·X</th>
+              <th className="num">Unidades proyectadas ({unidad})</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            {proyeccion.filas.map((f, i) => (
+              <tr key={f.x} className={f.valida ? undefined : "fila-invalida"}>
+                <td>Proyección {i + 1}</td>
+                <td className="num">{f.x}</td>
+                <td className="num">{formatearCoeficiente(f.valorExacto)}</td>
+                <td className="num">
+                  <strong>{formatearEntero(f.unidades)}</strong>
+                </td>
+                <td>
+                  <span className="etiqueta-estado">{f.valida ? "Válida" : "No válida (negativa)"}</span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colSpan={3}>Total proyectado</td>
+              <td className="num">
+                {formatearEntero(proyeccion.total)} {unidad}
+              </td>
+              <td></td>
+            </tr>
+          </tfoot>
+        </table>
+        <p className="ayuda">
+          Unidades = a + b·X redondeado al entero (HALF_UP, como REDONDEAR de Excel). El total suma las unidades
+          redondeadas válidas.
+        </p>
+      </div>
+
       <div className="tarjeta">
         <h2 style={{ marginTop: 0 }}>Ecuación de tendencia (mínimos cuadrados)</h2>
         <p className="ecuacion">{resultado.ecuacion}</p>
