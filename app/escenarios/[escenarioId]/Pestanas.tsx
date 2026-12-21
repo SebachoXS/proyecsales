@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 const PESTANAS = [
   { ruta: "", texto: "Datos del escenario" },
   { ruta: "/historicos", texto: "Ventas históricas" },
+  { ruta: "/lineas", texto: "Líneas de producto" },
 ];
 
 export function Pestanas({ escenarioId }: { escenarioId: number }) {
