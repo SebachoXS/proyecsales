@@ -64,4 +64,4 @@ docs/                Modelo de datos y evidencias del sprint
 - Commits descriptivos en español, p. ej. `HU-02: registro y edición de empresas`.
 - Cada rama se integra a `main` mediante un Pull Request revisado.
 
-Documentación: [modelo de datos](docs/modelo-datos.md).
+Documentación: [modelo de datos](docs/modelo-datos.md) · [Sprint 1: evidencias y guion de la Review](docs/SPRINT1_EVIDENCIAS.md).
